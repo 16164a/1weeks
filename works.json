@@ -1,20 +1,23 @@
+
 [
   {
     "ko": "세상",
     "en": "The World",
-    "cat": "Printmaking",
     "year": "2026",
     "medium": "Drypoint",
+    "size": "",
+    "cat": "Printmaking",
     "image": "images/world.png",
-    "descKo": "인간 군상을 통해 우리가 세상의 일부임을 바라보는 작업.",
+    "descKo": "세상에는 많은 사람들이 존재한다.\n인간은 제각기 다른 목적을 갖고 있으며, 그 목적을 구현하려는 태도를 갖고 있다.\n나는 인간의 구체적 목적을 기술하려는 의도가 아니라 목적을 가진 존재자로서의 현대인을 표현하려 했다.\n인간 군상을 통해 우리가 세상의 일부임을 바라보는 작업",
     "descEn": "A reflection on human figures and our place within the world."
   },
   {
     "ko": "아니면말구요",
     "en": "If not, Whatever",
-    "cat": "Printmaking",
     "year": "2026",
     "medium": "Intaglio, woodcut, chine-collé",
+    "size": "",
+    "cat": "Printmaking",
     "image": "images/whatever.jpg",
     "descKo": "사과해야할 존재는 커지고, 사과할 존재는 떠났다.",
     "descEn": "What demands an apology grows, while the one who should apologize has left."
@@ -22,9 +25,10 @@
   {
     "ko": "7을 찾아서",
     "en": "Finding 7",
-    "cat": "Interactive Art",
     "year": "2026",
     "medium": "Interactive web art",
+    "size": "",
+    "cat": "Interactive Art",
     "image": "",
     "video": "lucky7.mp4",
     "app": "https://16164a.github.io/lucky7/",
@@ -34,17 +38,19 @@
   {
     "ko": "회화 아카이브",
     "en": "Painting archive",
-    "cat": "Painting",
     "year": "",
     "medium": "Coming soon",
+    "size": "",
+    "cat": "Painting",
     "placeholder": true
   },
   {
     "ko": "미디어 아카이브",
     "en": "Media archive",
-    "cat": "Media Art",
     "year": "",
     "medium": "Coming soon",
+    "size": "",
+    "cat": "Media Art",
     "placeholder": true
   }
 ]
