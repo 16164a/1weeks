@@ -2,7 +2,8 @@
 let works = [];
 let lang = 'ko';
 let filter = 'All';
-let selected = null;
+
+const $ = id => document.getElementById(id);
 
 const cats = [
   'All',
@@ -12,15 +13,118 @@ const cats = [
   'Interactive Art'
 ];
 
-const $ = id => document.getElementById(id);
+// 캡션 및 작품 설명 스타일
+const style = document.createElement('style');
 
-function local(w) {
-  return w[lang];
+style.textContent = `
+  .art-caption {
+    margin-top: 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #171717;
+  }
+
+  .art-artist {
+    margin-bottom: 5px;
+  }
+
+  .art-title {
+    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .detail-caption {
+    margin: 10px 0 25px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  #dd {
+    white-space: pre-wrap !important;
+    overflow-wrap: break-word;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 25px;
+  }
+
+  .thumb video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .experience-link {
+    display: block;
+    padding: 16px;
+    margin-top: 20px;
+    background: #171717;
+    color: #fff;
+    text-align: center;
+  }
+
+  .experience-link:hover {
+    background: #444;
+  }
+`;
+
+document.head.append(style);
+
+// 작품 캡션 만들기
+function createCaption(w, detail = false) {
+
+  const caption = document.createElement('div');
+
+  caption.className = detail
+    ? 'art-caption detail-caption'
+    : 'art-caption';
+
+  const artist = lang === 'ko'
+    ? '박한주'
+    : 'Hanju Park';
+
+  const title = `〈${w.ko} ${w.en}〉`;
+
+  const medium = lang === 'en'
+    ? (w.mediumEn || w.medium)
+    : w.medium;
+
+  const fields = [
+    [w.placeholder ? '' : artist, 'art-artist'],
+    [title, 'art-title'],
+    [w.year, 'art-year'],
+    [medium, 'art-medium'],
+    [w.size, 'art-size']
+  ];
+
+  fields.forEach(([value, className]) => {
+
+    if (!value) return;
+
+    const line = document.createElement('div');
+
+    line.className = className;
+    line.textContent = value;
+
+    caption.append(line);
+
+  });
+
+  return caption;
 }
 
+// 홈페이지 작품 목록
 function render() {
+
   document.documentElement.lang = lang;
-  $('lang').textContent = lang === 'ko' ? 'EN' : 'KO';
+
+  $('lang').textContent =
+    lang === 'ko' ? 'EN' : 'KO';
 
   document.querySelectorAll('[data-ko]').forEach(e => {
     e.textContent = e.dataset[lang];
@@ -29,11 +133,11 @@ function render() {
   $('filters').replaceChildren();
 
   cats.forEach(c => {
-    let b = document.createElement('button');
+
+    const b = document.createElement('button');
 
     b.textContent = c;
     b.className = c === filter ? 'active' : '';
-    b.setAttribute('aria-pressed', c === filter);
 
     b.onclick = () => {
       filter = c;
@@ -41,32 +145,29 @@ function render() {
     };
 
     $('filters').append(b);
+
   });
 
   $('gallery').replaceChildren();
 
   works
-    .filter(w => filter === 'All' || w.cat === filter)
+    .filter(w =>
+      filter === 'All' || w.cat === filter
+    )
     .forEach(w => {
 
-      let b = document.createElement('button');
+      const b = document.createElement('button');
+
       b.className = 'work';
       b.type = 'button';
 
-      let t = document.createElement('div');
+      const t = document.createElement('div');
+
       t.className = 'thumb';
 
-      if (w.image) {
-        let im = document.createElement('img');
+      if (w.video) {
 
-        im.src = w.image;
-        im.alt = local(w);
-
-        t.append(im);
-
-      } else if (w.video) {
-
-        let v = document.createElement('video');
+        const v = document.createElement('video');
 
         v.src = w.video;
         v.autoplay = true;
@@ -75,79 +176,92 @@ function render() {
         v.loop = true;
         v.playsInline = true;
         v.preload = 'metadata';
-        v.style.width = '100%';
-        v.style.height = '100%';
-        v.style.objectFit = 'contain';
-        v.style.pointerEvents = 'none';
+
+        if (w.image) {
+          v.poster = w.image;
+        }
 
         t.append(v);
 
+      } else if (w.image) {
+
+        const im = document.createElement('img');
+
+        im.src = w.image;
+        im.alt = w[lang] || w.ko;
+
+        t.append(im);
+
       } else {
 
-        let s = document.createElement('span');
+        const s = document.createElement('span');
 
         s.textContent =
           w.cat === 'Interactive Art'
             ? '07'
-            : String(works.indexOf(w) + 1).padStart(2, '0');
+            : String(
+                works.indexOf(w) + 1
+              ).padStart(2, '0');
 
-        let n = document.createElement('small');
+        const n = document.createElement('small');
+
         n.textContent = 'IMAGE PENDING';
 
         t.append(s, n);
+
       }
 
-      let h = document.createElement('h3');
-      h.textContent = local(w);
+      b.append(t, createCaption(w));
 
-      let p = document.createElement('p');
-
-      p.textContent = [
-        w.cat,
-        w.year,
-        w.medium
-      ].filter(Boolean).join(' / ');
-
-      b.append(t, h, p);
-
-      b.onclick = event => {
-        event.preventDefault();
-        openWork(w);
-      };
+      b.onclick = () => openWork(w);
 
       $('gallery').append(b);
+
     });
 }
 
+// 작품 상세보기
 function openWork(w) {
 
-  selected = w;
+  $('dt').textContent = '';
+  $('dt').style.display = 'none';
 
-  $('dt').textContent = local(w);
+  $('dm').textContent = '';
+  $('dm').style.display = 'none';
 
-  $('dm').textContent = [
-    w.year,
-    w.medium
-  ].filter(Boolean).join(' / ');
+  const oldCaption =
+    document.querySelector('#detail .detail-caption');
 
+  if (oldCaption) {
+    oldCaption.remove();
+  }
+
+  const caption = createCaption(w, true);
+
+  $('media').before(caption);
+
+  // 작품 설명 및 줄바꿈
   $('dd').textContent =
     (lang === 'ko' ? w.descKo : w.descEn) ||
     (lang === 'ko'
       ? '작품 등록 예정입니다.'
       : 'Artwork coming soon.');
 
-  let m = $('media');
+  $('dd').style.whiteSpace = 'pre-wrap';
+
+  const m = $('media');
+
   m.replaceChildren();
 
-  document.querySelectorAll('#gallery video').forEach(v => {
-    v.pause();
-  });
+  document.querySelectorAll('#gallery video')
+    .forEach(v => v.pause());
 
+  // 이미지, 영상, 오디오
   for (const type of ['image', 'video', 'audio']) {
 
     if (!w[type]) continue;
 
-    let e = document.createElement(
+    const e = document.createElement(
       type === 'image' ? 'img' : type
     );
 
@@ -155,7 +269,7 @@ function openWork(w) {
 
     if (type === 'image') {
 
-      e.alt = local(w);
+      e.alt = w[lang] || w.ko;
       e.style.width = '100%';
       e.style.objectFit = 'contain';
 
@@ -170,7 +284,6 @@ function openWork(w) {
         e.defaultMuted = true;
         e.loop = true;
         e.playsInline = true;
-        e.preload = 'auto';
 
         e.style.width = '100%';
         e.style.maxHeight = '70vh';
@@ -181,31 +294,26 @@ function openWork(w) {
     }
 
     m.append(e);
+
   }
 
+  // 인터랙티브 작품 링크
   if (w.app) {
 
-    let a = document.createElement('a');
+    const a = document.createElement('a');
 
     a.href = w.app;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+    a.className = 'experience-link';
 
     a.textContent =
       lang === 'ko'
         ? '작품 직접 체험하기 ↗'
         : 'Experience the artwork ↗';
 
-    a.style.display = 'block';
-    a.style.padding = '16px';
-    a.style.marginTop = '20px';
-    a.style.border = '1px solid #171717';
-    a.style.background = '#171717';
-    a.style.color = '#ffffff';
-    a.style.textAlign = 'center';
-    a.style.textDecoration = 'none';
-
     m.append(a);
+
   }
 
   $('detail').showModal();
@@ -213,43 +321,63 @@ function openWork(w) {
   m.querySelectorAll('video').forEach(v => {
     v.play().catch(() => {});
   });
+
 }
 
+// 한영 전환
 $('lang').onclick = () => {
+
   lang = lang === 'ko' ? 'en' : 'ko';
+
   render();
+
 };
 
+// 상세보기 닫기
 document.querySelector('.close').onclick = () => {
+
   $('detail').close();
+
 };
 
 $('detail').addEventListener('click', e => {
+
   if (e.target === $('detail')) {
     $('detail').close();
   }
+
 });
 
 $('detail').addEventListener('close', () => {
 
-  $('media').querySelectorAll('video, audio').forEach(e => {
-    e.pause();
-    e.removeAttribute('src');
-    e.load();
-  });
+  $('media').querySelectorAll('video, audio')
+    .forEach(e => {
+
+      e.pause();
+      e.removeAttribute('src');
+      e.load();
+
+    });
 
   $('media').replaceChildren();
 
-  selected = null;
+  const caption =
+    document.querySelector('#detail .detail-caption');
 
-  document.querySelectorAll('#gallery video').forEach(v => {
-    v.play().catch(() => {});
-  });
+  if (caption) {
+    caption.remove();
+  }
+
+  document.querySelectorAll('#gallery video')
+    .forEach(v => {
+      v.play().catch(() => {});
+    });
+
 });
 
-document.querySelector('.hero').addEventListener(
-  'pointermove',
-  e => {
+// 메인 화면 움직임
+document.querySelector('.hero')
+  .addEventListener('pointermove', e => {
 
     if (
       !matchMedia(
@@ -257,17 +385,23 @@ document.querySelector('.hero').addEventListener(
       ).matches
     ) {
 
-      let r = e.currentTarget.getBoundingClientRect();
+      const r = e.currentTarget.getBoundingClientRect();
 
-      document.querySelector('.orb').style.transform =
-        `translate(
-          ${(e.clientX - r.left - r.width / 2) * .12}px,
-          ${(e.clientY - r.top - r.height / 2) * .12}px
-        )`;
+      const x =
+        (e.clientX - r.left - r.width / 2) * .12;
+
+      const y =
+        (e.clientY - r.top - r.height / 2) * .12;
+
+      document.querySelector('.orb')
+        .style.transform =
+          `translate(${x}px, ${y}px)`;
+
     }
-  }
-);
 
+  });
+
+// 작품 데이터 불러오기
 fetch('./works.json', {
   cache: 'no-cache'
 })
@@ -278,17 +412,21 @@ fetch('./works.json', {
     }
 
     return r.json();
+
   })
   .then(data => {
+
     works = data;
     render();
+
   })
   .catch(err => {
 
     render();
 
     $('gallery').textContent =
-      '작품 정보를 불러오지 못했습니다. / Unable to load artworks.';
+      '작품 정보를 불러오지 못했습니다.';
 
     console.error(err);
+
   });
