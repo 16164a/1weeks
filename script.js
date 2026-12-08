@@ -106,7 +106,6 @@ function createCaption(w) {
       : w.medium;
 
   const fields = [
-    [w.placeholder ? '' : artist, 'art-artist'],
     [title, 'art-title'],
     [w.year, 'art-year'],
     [medium, 'art-medium'],
@@ -346,7 +345,7 @@ function openWork(w) {
         e.autoplay = true;
         e.muted = true;
         e.defaultMuted = true;
-        e.loop = true;
+        e.loop = true;const fields
         e.playsInline = true;
         e.preload = 'auto';
 
