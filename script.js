@@ -345,7 +345,7 @@ function openWork(w) {
         e.autoplay = true;
         e.muted = true;
         e.defaultMuted = true;
-        e.loop = true;const fields
+        e.loop = true;
         e.playsInline = true;
         e.preload = 'auto';
 
