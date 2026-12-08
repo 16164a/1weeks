@@ -46,11 +46,11 @@
     "mediumEn": "Acrylic on canvas",
     "size": "72.7 × 60.6 cm",
     "cat": "Painting",
-    "image": "images/세상1.jpg",
+    "image": "images/world1.jpg",
     "descKo": "세상에는 많은 사람들이 존재한다.\n인간은 제각기 다른 목적을 갖고 있으며, 그 목적을 구현하려는 태도를 갖고 있다.\n나는 인간의 구체적 목적을 기술하려는 의도가 아니라 목적을 가진 존재자로서의 현대인을 표현하려 했다.\n\n인간 군상을 통해 우리가 세상의 일부임을 바라보는 작업",
     "descEn": "A reflection on human figures and our place within the world."
   },
-   {
+  {
     "ko": "세상2",
     "en": "The World2",
     "year": "2019",
@@ -58,7 +58,8 @@
     "mediumEn": "Acrylic on canvas",
     "size": "162.2 × 130.3 cm",
     "cat": "Painting",
-    "image": "images/세상2.jpg",
+    "image": "images/world2.jpg",
     "descKo": "세상에는 많은 사람들이 존재한다.\n인간은 제각기 다른 목적을 갖고 있으며, 그 목적을 구현하려는 태도를 갖고 있다.\n나는 인간의 구체적 목적을 기술하려는 의도가 아니라 목적을 가진 존재자로서의 현대인을 표현하려 했다.\n\n인간 군상을 통해 우리가 세상의 일부임을 바라보는 작업",
     "descEn": "A reflection on human figures and our place within the world."
-  },
+  }
+]
