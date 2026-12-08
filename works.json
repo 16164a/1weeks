@@ -19,7 +19,7 @@
     "size": "",
     "cat": "Printmaking",
     "image": "images/whatever.jpg",
-    "descKo": "사과해야할 존재는 커지고, 사과할 존재는 떠났다.",
+    "descKo": "사과해야할 존재는 커지고,\n사과할 존재는 떠났다.",
     "descEn": "What demands an apology grows, while the one who should apologize has left."
   },
   {
@@ -32,8 +32,8 @@
     "image": "",
     "video": "lucky7.mp4",
     "app": "https://16164a.github.io/lucky7/",
-    "descKo": "숫자와 행운을 탐색하는 관객 참여형 작업. 기존 Lucky7 페이지로 연결됩니다.",
-    "descEn": "An interactive exploration of numbers and luck. Links to the earlier Lucky7 page."
+    "descKo": "숫자와 행운을 탐색하는 관객 참여형 작업.\n\n기존 Lucky7 페이지로 연결됩니다.",
+    "descEn": "An interactive exploration of numbers and luck.\n\nLinks to the earlier Lucky7 page."
   },
   {
     "ko": "회화 아카이브",
