@@ -13,14 +13,22 @@ const cats = [
   'Interactive Art'
 ];
 
-// 캡션 및 작품 설명 스타일
+// 홈페이지 스타일
 const style = document.createElement('style');
 
 style.textContent = `
-  .art-caption {
-    margin-top: 18px;
+  .gallery-title {
+    font-size: 20px !important;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.4;
+    margin: 15px 0 0 !important;
     text-align: left;
-    font-size: 15px;
+    color: #171717;
+  }
+
+  .art-caption {
+    text-align: left;
     font-weight: 600;
     line-height: 1.55;
     color: #171717;
@@ -66,6 +74,7 @@ style.textContent = `
     background: #171717;
     color: #fff;
     text-align: center;
+    text-decoration: none;
   }
 
   .experience-link:hover {
@@ -75,24 +84,26 @@ style.textContent = `
 
 document.head.append(style);
 
-// 작품 캡션 만들기
-function createCaption(w, detail = false) {
+// 상세보기 전용 작품 캡션
+function createCaption(w) {
 
   const caption = document.createElement('div');
 
-  caption.className = detail
-    ? 'art-caption detail-caption'
-    : 'art-caption';
+  caption.className =
+    'art-caption detail-caption';
 
-  const artist = lang === 'ko'
-    ? '박한주'
-    : 'Hanju Park';
+  const artist =
+    lang === 'ko'
+      ? '박한주'
+      : 'Hanju Park';
 
-  const title = `〈${w.ko} ${w.en}〉`;
+  const title =
+    `〈${w.ko} ${w.en}〉`;
 
-  const medium = lang === 'en'
-    ? (w.mediumEn || w.medium)
-    : w.medium;
+  const medium =
+    lang === 'en'
+      ? (w.mediumEn || w.medium)
+      : w.medium;
 
   const fields = [
     [w.placeholder ? '' : artist, 'art-artist'],
@@ -118,7 +129,7 @@ function createCaption(w, detail = false) {
   return caption;
 }
 
-// 홈페이지 작품 목록
+// 메인 홈페이지 작품 목록
 function render() {
 
   document.documentElement.lang = lang;
@@ -126,10 +137,14 @@ function render() {
   $('lang').textContent =
     lang === 'ko' ? 'EN' : 'KO';
 
-  document.querySelectorAll('[data-ko]').forEach(e => {
-    e.textContent = e.dataset[lang];
-  });
+  document.querySelectorAll('[data-ko]')
+    .forEach(e => {
 
+      e.textContent = e.dataset[lang];
+
+    });
+
+  // 카테고리 필터
   $('filters').replaceChildren();
 
   cats.forEach(c => {
@@ -137,17 +152,27 @@ function render() {
     const b = document.createElement('button');
 
     b.textContent = c;
-    b.className = c === filter ? 'active' : '';
+
+    b.className =
+      c === filter ? 'active' : '';
+
+    b.setAttribute(
+      'aria-pressed',
+      c === filter
+    );
 
     b.onclick = () => {
+
       filter = c;
       render();
+
     };
 
     $('filters').append(b);
 
   });
 
+  // 기존 작품 목록 초기화
   $('gallery').replaceChildren();
 
   works
@@ -165,6 +190,7 @@ function render() {
 
       t.className = 'thumb';
 
+      // 영상 작품
       if (w.video) {
 
         const v = document.createElement('video');
@@ -178,11 +204,14 @@ function render() {
         v.preload = 'metadata';
 
         if (w.image) {
+
           v.poster = w.image;
+
         }
 
         t.append(v);
 
+      // 이미지 작품
       } else if (w.image) {
 
         const im = document.createElement('img');
@@ -192,6 +221,7 @@ function render() {
 
         t.append(im);
 
+      // 미등록 작품
       } else {
 
         const s = document.createElement('span');
@@ -211,60 +241,87 @@ function render() {
 
       }
 
-const title = document.createElement('h3');
+      // 메인 화면에는 작품 제목만 표시
+      const title = document.createElement('h3');
 
-title.textContent = w[lang] || w.ko;
-title.style.fontSize = '20px';
-title.style.fontWeight = '600';
-title.style.margin = '15px 0 0';
-title.style.letterSpacing = '-0.04em';
+      title.className = 'gallery-title';
 
-b.append(t, title);
-      b.onclick = () => openWork(w);
+      title.textContent =
+        w[lang] || w.ko;
+
+      b.append(t, title);
+
+      // 작품 클릭 시 상세보기
+      b.onclick = () => {
+
+        openWork(w);
+
+      };
 
       $('gallery').append(b);
 
     });
+
 }
 
 // 작품 상세보기
 function openWork(w) {
 
+  // 기존 제목 및 정보 숨기기
   $('dt').textContent = '';
   $('dt').style.display = 'none';
 
   $('dm').textContent = '';
   $('dm').style.display = 'none';
 
+  // 이전 상세 캡션 제거
   const oldCaption =
-    document.querySelector('#detail .detail-caption');
+    document.querySelector(
+      '#detail .detail-caption'
+    );
 
   if (oldCaption) {
+
     oldCaption.remove();
+
   }
 
-  const caption = createCaption(w, true);
+  // 상세보기 전체 캡션
+  const caption = createCaption(w);
 
   $('media').before(caption);
 
-  // 작품 설명 및 줄바꿈
+  // 작품 설명
   $('dd').textContent =
-    (lang === 'ko' ? w.descKo : w.descEn) ||
+    (lang === 'ko'
+      ? w.descKo
+      : w.descEn) ||
     (lang === 'ko'
       ? '작품 등록 예정입니다.'
       : 'Artwork coming soon.');
 
+  // 작품 설명 줄바꿈 유지
   $('dd').style.whiteSpace = 'pre-wrap';
 
   const m = $('media');
 
   m.replaceChildren();
 
-  document.querySelectorAll('#gallery video')
-    .forEach(v => v.pause());
+  // 메인 화면 영상 일시정지
+  document
+    .querySelectorAll('#gallery video')
+    .forEach(v => {
 
-  // 이미지, 영상, 오디오
-  for (const type of ['image', 'video', 'audio']) {
+      v.pause();
+
+    });
+
+  // 이미지, 영상, 오디오 불러오기
+  for (const type of [
+    'image',
+    'video',
+    'audio'
+  ]) {
 
     if (!w[type]) continue;
 
@@ -291,6 +348,7 @@ function openWork(w) {
         e.defaultMuted = true;
         e.loop = true;
         e.playsInline = true;
+        e.preload = 'auto';
 
         e.style.width = '100%';
         e.style.maxHeight = '70vh';
@@ -298,13 +356,14 @@ function openWork(w) {
         e.style.background = '#000';
 
       }
+
     }
 
     m.append(e);
 
   }
 
-  // 인터랙티브 작품 링크
+  // 인터랙티브 작품 체험 버튼
   if (w.app) {
 
     const a = document.createElement('a');
@@ -312,6 +371,7 @@ function openWork(w) {
     a.href = w.app;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+
     a.className = 'experience-link';
 
     a.textContent =
@@ -323,11 +383,18 @@ function openWork(w) {
 
   }
 
+  // 상세보기 열기
   $('detail').showModal();
 
-  m.querySelectorAll('video').forEach(v => {
-    v.play().catch(() => {});
-  });
+  $('detail').scrollTop = 0;
+
+  // 영상 자동 재생
+  m.querySelectorAll('video')
+    .forEach(v => {
+
+      v.play().catch(() => {});
+
+    });
 
 }
 
@@ -347,17 +414,23 @@ document.querySelector('.close').onclick = () => {
 
 };
 
+// 상세보기 외부 클릭 시 닫기
 $('detail').addEventListener('click', e => {
 
   if (e.target === $('detail')) {
+
     $('detail').close();
+
   }
 
 });
 
+// 상세보기를 닫았을 때
 $('detail').addEventListener('close', () => {
 
-  $('media').querySelectorAll('video, audio')
+  // 영상 및 오디오 재생 종료
+  $('media')
+    .querySelectorAll('video, audio')
     .forEach(e => {
 
       e.pause();
@@ -369,20 +442,28 @@ $('detail').addEventListener('close', () => {
   $('media').replaceChildren();
 
   const caption =
-    document.querySelector('#detail .detail-caption');
+    document.querySelector(
+      '#detail .detail-caption'
+    );
 
   if (caption) {
+
     caption.remove();
+
   }
 
-  document.querySelectorAll('#gallery video')
+  // 메인 화면 영상 다시 재생
+  document
+    .querySelectorAll('#gallery video')
     .forEach(v => {
+
       v.play().catch(() => {});
+
     });
 
 });
 
-// 메인 화면 움직임
+// 메인 화면 인터랙션
 document.querySelector('.hero')
   .addEventListener('pointermove', e => {
 
@@ -392,7 +473,8 @@ document.querySelector('.hero')
       ).matches
     ) {
 
-      const r = e.currentTarget.getBoundingClientRect();
+      const r =
+        e.currentTarget.getBoundingClientRect();
 
       const x =
         (e.clientX - r.left - r.width / 2) * .12;
@@ -415,7 +497,9 @@ fetch('./works.json', {
   .then(r => {
 
     if (!r.ok) {
+
       throw new Error('HTTP ' + r.status);
+
     }
 
     return r.json();
@@ -424,6 +508,7 @@ fetch('./works.json', {
   .then(data => {
 
     works = data;
+
     render();
 
   })
