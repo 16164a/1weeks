@@ -211,8 +211,15 @@ function render() {
 
       }
 
-      b.append(t, createCaption(w));
+const title = document.createElement('h3');
 
+title.textContent = w[lang] || w.ko;
+title.style.fontSize = '20px';
+title.style.fontWeight = '600';
+title.style.margin = '15px 0 0';
+title.style.letterSpacing = '-0.04em';
+
+b.append(t, title);
       b.onclick = () => openWork(w);
 
       $('gallery').append(b);
